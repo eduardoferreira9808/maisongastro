@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante | Experiência Gastronômica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --primaria: #1a1a1a;
+            --secundaria: #c5a059; /* Tom dourado sofisticado */
+            --fundo: #f9f9f9;
+            --texto: #333333;
+            --branco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        body { background-color: var(--fundo); color: var(--texto); line-height: 1.6; }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 1px; color: var(--primaria); text-transform: uppercase; }
+        .logo span { color: var(--secundaria); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--primaria); font-weight: 400; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secundaria); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 8vw, 80px); font-weight: 400; margin-bottom: 20px; }
+        .hero p { font-size: 14px; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 30px; }
+        .btn-reserva { padding: 15px 40px; border: 1px solid var(--branco); color: var(--branco); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; transition: 0.4s; }
+        .btn-reserva:hover { background: var(--branco); color: var(--primaria); }
+
+        /* --- CONTEÚDO GENÉRICO --- */
+        section { padding: 100px 10%; }
+        .titulo-secao { text-align: center; margin-bottom: 60px; }
+        .titulo-secao h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 10px; }
+        .titulo-secao p { color: var(--secundaria); text-transform: uppercase; letter-spacing: 3px; font-size: 12px; }
+
+        /* --- CARDÁPIO --- */
+        .grid-cardapio { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .item-menu { border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        .item-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+        .item-topo h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; }
+        .item-topo .preco { color: var(--secundaria); font-weight: 600; }
+        .item-menu p { font-size: 14px; color: #777; font-style: italic; }
+
+        /* --- RODAPÉ --- */
+        footer { background: var(--primaria); color: var(--branco); padding: 80px 10% 30px; text-align: center; }
+        .social-icons { margin: 30px 0; }
+        .social-icons a { color: var(--branco); font-size: 20px; margin: 0 15px; transition: 0.3s; opacity: 0.7; }
+        .social-icons a:hover { color: var(--secundaria); opacity: 1; }
+        
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; text-align: left; }
+        .footer-col h4 { text-transform: uppercase; letter-spacing: 2px; font-size: 14px; margin-bottom: 20px; color: var(--secundaria); }
+        .footer-col p { font-size: 14px; opacity: 0.8; margin-bottom: 10px; }
+
+        .copyright { font-size: 12px; opacity: 0.5; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 60px 5%; }
+            .footer-grid { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Maison <span>Gastronomie</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#cardapio">Menu</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <p>Culinária Conceitual</p>
+        <h1>Sabor em cada detalhe</h1>
+        <a href="#contato" class="btn-reserva">Fazer uma Reserva</a>
+    </header>
+
+    <section id="sobre" style="text-align: center; max-width: 900px; margin: 0 auto;">
+        <div class="titulo-secao">
+            <p>Nossa Essência</p>
+            <h2>Tradição e Modernidade</h2>
+        </div>
+        <p>Combinamos técnicas clássicas com ingredientes sazonais para criar uma jornada sensorial inesquecível. Nosso ambiente foi projetado para oferecer conforto e sofisticação em cada momento da sua visita.</p>
+    </section>
+
+    <section id="cardapio" style="background: #fff;">
+        <div class="titulo-secao">
+            <p>Seleção do Chef</p>
+            <h2>Nosso Menu</h2>
+        </div>
+
+        <div class="grid-cardapio">
+            <div class="item-menu">
+                <div class="item-topo">
+                    <h3>Entrada Especial</h3>
+                    <span class="preco">R$ 45</span>
+                </div>
+                <p>Ingredientes frescos da estação com toque cítrico.</p>
+            </div>
+            <div class="item-menu">
+                <div class="item-topo">
+                    <h3>Prato Principal</h3>
+                    <span class="preco">R$ 89</span>
+                </div>
+                <p>Proteína grelhada acompanhada de risoto cremoso.</p>
+            </div>
+            <div class="item-menu">
+                <div class="item-topo">
+                    <h3>Peixe do Dia</h3>
+                    <span class="preco">R$ 95</span>
+                </div>
+                <p>Filé de peixe branco com crosta de ervas finas.</p>
+            </div>
+            <div class="item-menu">
+                <div class="item-topo">
+                    <h3>Sobremesa Signature</h3>
+                    <span class="preco">R$ 32</span>
+                </div>
+                <p>Mousse aveludado com texturas de chocolate amargo.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Localização</h4>
+                <p>Av. Principal, 1000</p>
+                <p>Centro - Cidade/UF</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horários</h4>
+                <p>Terça a Sábado: 19h - 23h</p>
+                <p>Domingo: 12h - 16h</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>contato@restaurante.com</p>
+                <p>(00) 00000-0000</p>
+            </div>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Maison Gastronomie. Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
